@@ -1,0 +1,55 @@
+.outro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 8vw;
+  background: #000000;
+  color: #ffffff;
+  text-align: center;
+}
+
+.outro h2 {
+  font-size: 4vw;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.outro h2 span {
+  font-weight: 100;
+  display: flex;
+  align-items: center;
+  margin-left: 0.8vw;
+  margin-right: 0.8vw;
+  color: bisque;
+}
+
+.outro p {
+  max-width: 800px;
+  margin-top: 1rem;
+  line-height: 1.4;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.outro svg {
+  height: 5vw;
+  width: 5vw;
+}
+
+@media (max-width: 768px) {
+  .outro h2 {
+    font-size: 8vw;
+  }
+  .outro svg {
+    height: 8vw;
+    width: 8vw;
+  }
+  .outro p {
+    font-size: 1rem;
+  }
+}

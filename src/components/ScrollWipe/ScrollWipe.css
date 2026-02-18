@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Aboreto&display=swap");
+
+.scroll-wipe-wrapper {
+  position: relative;
+  background: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+.scroll-wipe-wrapper {
+  position: relative;
+  background: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+.wipe-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+  background: #000; /* Base background for the section */
+  clip-path: inset(0); /* MAGIC: This masks the fixed image to the section's scrolling box */
+  overflow: visible;
+}
+
+/* Layer sections so the incoming section (next in DOM) is always on top */
+.wipe-section.section-1 { z-index: 10; }
+.wipe-section.section-2 { z-index: 11; }
+.wipe-section.section-3 { z-index: 12; }
+
+/* Section background colors - these will slide up with the text */
+.wipe-section.section-1::before { content: ""; position: absolute; inset: 0; background: #d4e3d2; z-index: 1; }
+.wipe-section.section-2::before { content: ""; position: absolute; inset: 0; background: #efcbc5; z-index: 1; }
+.wipe-section.section-3::before { content: ""; position: absolute; inset: 0; background: #ebe1c6; z-index: 1; }
+
+.content {
+  width: 40%;
+  z-index: 20;
+  position: relative; /* Scrolls with the section */
+}
+
+.content h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  color: #000;
+  font-family: inherit;
+}
+
+.content p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 500px;
+  color: #000;
+}
+
+.img-box {
+  position: fixed; /* Stays static in the viewport */
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  width: 35vw;
+  height: 25vw;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+  z-index: 5; /* Behind the content, inside the clip-path window */
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 992px) {
+  .wipe-section {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .img-box {
+    position: relative;
+    transform: none;
+    top: 0;
+    right: 0;
+    width: 80vw;
+    height: 60vw;
+    margin: 40px auto 0;
+  }
+}

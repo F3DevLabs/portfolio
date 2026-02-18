@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'AnimatedFont';
+  src: url('./assets/Nevera.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --font-main: "Abril Fatface", sans-serif;
+  --font-secondary: "Raleway", sans-serif;
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --accent-color: #ff0000;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-secondary);
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-main);
+}
+
+.red-text {
+  color: var(--accent-color);
+  font-family: 'AnimatedFont', serif;
+}
+
+/* Lenis smooth scroll adjustments */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
