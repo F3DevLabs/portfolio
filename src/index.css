@@ -10,7 +10,7 @@
   --font-secondary: "Raleway", sans-serif;
   --bg-color: #000000;
   --text-color: #ffffff;
-  --accent-color: #ff0000;
+  --accent-color: #a00000;
 }
 
 * {
@@ -19,15 +19,36 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  width: 100vw;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
   overflow-x: hidden;
   font-family: var(--font-secondary);
   background: var(--bg-color);
   color: var(--text-color);
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Correctly hide scrollbar across all browsers */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-main);
 }
 

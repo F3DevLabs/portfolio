@@ -1,0 +1,65 @@
+.dev-cycle-card {
+    background: whitesmoke !important;
+    color: #000 !important;
+    height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding: 50px 0 0 0 !important;
+    margin: 0 !important;
+}
+
+.dev-cycle-content-wrapper {
+    max-width: 1200px;
+    padding: 0 2rem;
+    z-index: 1;
+}
+
+.dev-cycle-card .subtitle {
+    display: block;
+    font-family: var(--font-secondary);
+    font-size: 0.9rem;
+    letter-spacing: 0.5em;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dev-cycle-card .title {
+    font-size: 5vw;
+    line-height: 1;
+    margin-bottom: 3rem;
+    font-family: 'AnimatedFont', serif;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.dev-cycle-image-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.dev-cycle-image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .dev-cycle-card .title {
+        font-size: 8vw;
+    }
+
+    .dev-cycle-image-container {
+        padding: 1rem;
+    }
+}

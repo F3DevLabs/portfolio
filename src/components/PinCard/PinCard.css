@@ -8,6 +8,8 @@
   background: #fcfcfc;
   min-height: 80vh;
   color: #000;
+  transform-origin: center center;
+  will-change: transform, scale, rotation;
 }
 
 .pin-card .overlay {
@@ -19,10 +21,7 @@
   z-index: 10;
 }
 
-.card-number {
-  font-size: 8vw;
-  font-weight: 600;
-}
+
 
 .pin-card-content {
   display: flex;
@@ -55,6 +54,9 @@
     flex-direction: column;
     padding: 5vh 6vw;
     gap: 2rem;
+    perspective: none;
+    will-change: auto;
+    transform: none !important;
   }
 
   .card-number {

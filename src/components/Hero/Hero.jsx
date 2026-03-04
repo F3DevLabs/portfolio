@@ -40,7 +40,9 @@ const Hero = () => {
           F<span className="red-text">3</span> DEVLABS
         </h2>
       </div>
+      <h6 className="scroll-indicator"><span className="red-text">Scroll down</span></h6>
     </div>
+
   );
 };
 

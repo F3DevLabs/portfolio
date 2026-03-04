@@ -1,0 +1,159 @@
+.partner-card {
+    background: whitesmoke !important;
+    color: #000 !important;
+    height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding: 50px 0 0 0 !important;
+    margin: 0 !important;
+}
+
+.partner-content-wrapper {
+    max-width: 1200px;
+    padding: 0 2rem;
+    z-index: 1;
+}
+
+.partner-card .subtitle {
+    display: block;
+    font-family: var(--font-secondary);
+    font-size: 0.9rem;
+    letter-spacing: 0.5em;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.partner-card .title {
+    font-size: 5vw;
+    line-height: 1;
+    margin-bottom: 2rem;
+    font-family: 'AnimatedFont', serif;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.partner-card .main-desc {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    color: #333;
+}
+
+.points-grid {
+    overflow: hidden;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    position: relative;
+    padding: 2rem 0;
+}
+
+.points-scroll-wrapper {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+}
+
+.points-scroll-wrapper:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-50% - 1rem));
+    }
+}
+
+.dots-separator {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 4rem;
+}
+
+.dots-separator span {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.point-item {
+    flex: 0 0 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.point-icon {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    color: #a00000;
+}
+
+.point-icon svg {
+    width: 60px;
+    height: 60px;
+}
+
+.point-text h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #000;
+    letter-spacing: -0.02em;
+}
+
+.point-text p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #000000;
+    margin: 0;
+}
+
+@media (max-width: 1200px) {
+    .points-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .partner-card .title {
+        font-size: 8vw;
+    }
+
+    .points-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .partner-card {
+        overflow-y: auto;
+        padding-bottom: 50px !important;
+    }
+
+    .point-item {
+        padding: 1rem;
+    }
+}

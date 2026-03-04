@@ -1,0 +1,141 @@
+.preloader-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.preloader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.loader-logo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loader-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    z-index: 2;
+    animation: logoPulse 2s ease-in-out infinite;
+}
+
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px solid #a00000;
+    border-radius: 50%;
+    animation: ringRotate 1.5s linear infinite;
+}
+
+.loader-text {
+    font-family: 'AnimatedFont', serif;
+    font-size: 2rem;
+    letter-spacing: 0.2em;
+    display: flex;
+    gap: 10px;
+}
+
+.loader-word {
+    color: #fff;
+    opacity: 0;
+    animation: wordFade 1s forwards;
+}
+
+.loader-word.red {
+    color: #a00000;
+    animation-delay: 0.3s;
+}
+
+.loader-bar {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 100%;
+    height: 100%;
+    background: #a00000;
+    transform: translateX(-100%);
+    animation: progressMove 2.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes logoPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0px #a0000000);
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px #a00000);
+    }
+}
+
+@keyframes ringRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wordFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progressMove {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Exit animation class */
+.preloader-fade-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.preloader-fade-wrapper.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}

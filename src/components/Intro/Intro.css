@@ -1,54 +1,29 @@
 .intro {
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0 8vw;
+  width: 100%;
+  overflow: hidden;
   background: #000000;
-  color: #ffffff;
-  text-align: center;
-}
-
-.intro h2 {
-  font-size: 4vw;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-}
-
-.intro h2 span {
-  font-weight: 100;
-  display: flex;
   align-items: center;
-  margin-left: 0.8vw;
-  color: bisque;
+  position: relative;
+  z-index: 2;
 }
 
-.intro p {
-  max-width: 800px;
-  margin-top: 1rem;
-  line-height: 1.4;
-  font-size: 1.2rem;
-  opacity: 0.8;
-  margin-left: auto;
-  margin-right: auto;
+.intro-image-container {
+  width: 100%;
+  height: 100%;
 }
 
-.intro svg {
-  height: 5vw;
-  width: 5vw;
+.full-screen-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 768px) {
-  .intro h2 {
-    font-size: 8vw;
-  }
-  .intro svg {
-    height: 8vw;
-    width: 8vw;
-  }
-  .intro p {
-    font-size: 1rem;
+  .intro {
+    height: 100vh;
   }
 }

@@ -5,47 +5,150 @@
   background: #000000;
   margin: 0;
   padding: 0;
-}
-
-.scroll-wipe-wrapper {
-  position: relative;
-  background: #000000;
-  margin: 0;
-  padding: 0;
+  width: 100%;
 }
 
 .wipe-section {
   position: relative;
   height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
-  padding-left: 8%;
-  background: #000; /* Base background for the section */
-  clip-path: inset(0); /* MAGIC: This masks the fixed image to the section's scrolling box */
-  overflow: visible;
+  padding-left: 8vw;
+  background: #000;
+  clip-path: inset(0);
+  -webkit-clip-path: inset(0);
+  overflow: hidden;
+  transform-origin: center center;
 }
 
 /* Layer sections so the incoming section (next in DOM) is always on top */
-.wipe-section.section-1 { z-index: 10; }
-.wipe-section.section-2 { z-index: 11; }
-.wipe-section.section-3 { z-index: 12; }
+.wipe-section.section-1 {
+  z-index: 10;
+}
+
+.wipe-section.section-2 {
+  z-index: 11;
+}
+
+.wipe-section.section-3 {
+  z-index: 12;
+}
+
+.wipe-section.section-4 {
+  z-index: 13;
+}
+
+.wipe-section.section-5 {
+  z-index: 14;
+}
+
+.wipe-section.section-6 {
+  z-index: 15;
+}
 
 /* Section background colors - these will slide up with the text */
-.wipe-section.section-1::before { content: ""; position: absolute; inset: 0; background: #d4e3d2; z-index: 1; }
-.wipe-section.section-2::before { content: ""; position: absolute; inset: 0; background: #efcbc5; z-index: 1; }
-.wipe-section.section-3::before { content: ""; position: absolute; inset: 0; background: #ebe1c6; z-index: 1; }
+.wipe-section.section-1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d4e3d2;
+  z-index: 1;
+}
+
+.wipe-section.section-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #efcbc5;
+  z-index: 1;
+}
+
+.wipe-section.section-3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ebe1c6;
+  z-index: 1;
+}
+
+.wipe-section.section-4::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #cad2c5;
+  z-index: 1;
+}
+
+.wipe-section.section-5::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f4f1de;
+  z-index: 1;
+}
+
+.wipe-section.section-6::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d8e2dc;
+  z-index: 1;
+}
 
 .content {
   width: 40%;
   z-index: 20;
-  position: relative; /* Scrolls with the section */
+  position: relative;
+}
+
+.content h4 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #000;
+  font-family: 'AnimatedFont', serif;
 }
 
 .content h2 {
-  font-size: 3rem;
-  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
   color: #000;
-  font-family: inherit;
+  font-family: 'AnimatedFont', serif;
+}
+
+.section-header-title {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 30;
+  width: 100%;
+}
+
+.wipe-subtitle {
+  display: block;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wipe-title {
+  font-size: 4vw;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+  font-family: 'AnimatedFont', serif;
+  text-transform: uppercase;
+  color: #000;
+  letter-spacing: -0.02em;
+}
+
+.wipe-title .red-text {
+  font-family: 'AnimatedFont', serif;
 }
 
 .content p {
@@ -53,19 +156,63 @@
   line-height: 1.7;
   max-width: 500px;
   color: #000;
+  margin-bottom: 2rem;
+  text-align: justify;
+}
+
+.team-social-links {
+  display: flex;
+  gap: 30px;
+  margin-top: 1.5rem;
+}
+
+.team-link {
+  color: #000;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  transition: color 0.3s ease;
+  padding-bottom: 4px;
+}
+
+.team-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #a00000;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-link:hover {
+  color: #a00000;
+}
+
+.team-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
 }
 
 .img-box {
-  position: fixed; /* Stays static in the viewport */
+  position: fixed;
   top: 50%;
-  right: 8%;
+  right: 8vw;
   transform: translateY(-50%);
   width: 35vw;
   height: 25vw;
   overflow: hidden;
   border-radius: 14px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-  z-index: 5; /* Behind the content, inside the clip-path window */
+  z-index: 5;
+  will-change: transform;
+  transform-origin: center center;
 }
 
 .img-box img {
@@ -77,13 +224,38 @@
 @media (max-width: 992px) {
   .wipe-section {
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
-    padding: 0 20px;
+    padding: 30px 20px;
+    height: 100vh;
+    overflow-y: auto;
   }
 
   .content {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .content h2,
+  .content h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .content p {
+    font-size: 0.95rem;
+    max-width: 90%;
+    margin: 0 auto 1.2rem;
+    text-align: justify;
+  }
+
+  .team-social-links {
+    justify-content: center;
+    margin: 0 auto 2rem;
+    gap: 25px;
   }
 
   .img-box {
@@ -91,8 +263,24 @@
     transform: none;
     top: 0;
     right: 0;
-    width: 80vw;
-    height: 60vw;
-    margin: 40px auto 0;
+    width: 65vw;
+    height: 45vw;
+    margin: 0 auto 20px;
+    flex-shrink: 0;
+  }
+
+  .section-header-title {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-bottom: 1.5rem;
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  .wipe-title {
+    font-size: 8vw;
+    margin-bottom: 0.5rem;
   }
 }
